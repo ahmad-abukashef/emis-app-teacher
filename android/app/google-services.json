@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "269022149360",
+    "project_id": "emis-b988e",
+    "storage_bucket": "emis-b988e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:269022149360:android:a22ff1642c6bdbfa042035",
+        "android_client_info": {
+          "package_name": "com.staff.emis.ps"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBa4WMKQ3po5jrtcs0GTcSu_AFD71jyS_Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:269022149360:android:2d40c06628f5bdeb042035",
+        "android_client_info": {
+          "package_name": "com.std.emis.ps"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBa4WMKQ3po5jrtcs0GTcSu_AFD71jyS_Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
