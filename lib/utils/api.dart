@@ -68,6 +68,7 @@ class Api {
   static String getPayRollYears = "${databaseUrl}staff/payroll-year";
   static String getRoles = "${databaseUrl}staff/roles";
   static String searchUsers = "${databaseUrl}staff/users";
+  static String getUsersByRole = "${databaseUrl}users-by-role";
   static String getFees = "${databaseUrl}staff/get-fees";
   static String getStudentsFeeStatus = "${databaseUrl}staff/fees-paid-list";
   static String getStaffsPayroll = "${databaseUrl}staff/payroll-staff-list";
@@ -242,10 +243,21 @@ class Api {
       return Map.from(response.data);
     } on DioException catch (e) {
       if (kDebugMode) {
-        debugPrint(e.response?.data);
+        debugPrint(e.response?.data?.toString());
       }
-      throw ApiException(
-          e.error is SocketException ? noInternetKey : defaultErrorMessageKey);
+      if (e.error is SocketException) {
+        throw ApiException(noInternetKey);
+      }
+      // Extract error message from API response if available
+      if (e.response?.data != null && e.response?.data is Map) {
+        final responseData = e.response!.data as Map;
+        if (responseData.containsKey('message') &&
+            responseData['message'] != null &&
+            responseData['message'].toString().isNotEmpty) {
+          throw ApiException(responseData['message'].toString());
+        }
+      }
+      throw ApiException(defaultErrorMessageKey);
     } on ApiException catch (e) {
       throw ApiException(e.errorMessage);
     } catch (e) {
@@ -297,10 +309,21 @@ class Api {
     } on DioException catch (e) {
       if (kDebugMode) {
         debugPrint(e.error?.toString());
-        debugPrint(e.response?.data);
+        debugPrint(e.response?.data?.toString());
       }
-      throw ApiException(
-          e.error is SocketException ? noInternetKey : defaultErrorMessageKey);
+      if (e.error is SocketException) {
+        throw ApiException(noInternetKey);
+      }
+      // Extract error message from API response if available
+      if (e.response?.data != null && e.response?.data is Map) {
+        final responseData = e.response!.data as Map;
+        if (responseData.containsKey('message') &&
+            responseData['message'] != null &&
+            responseData['message'].toString().isNotEmpty) {
+          throw ApiException(responseData['message'].toString());
+        }
+      }
+      throw ApiException(defaultErrorMessageKey);
     } on ApiException catch (e) {
       throw ApiException(e.errorMessage);
     } catch (e) {

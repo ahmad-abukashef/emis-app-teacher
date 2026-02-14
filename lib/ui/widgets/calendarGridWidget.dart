@@ -49,61 +49,63 @@ class CalendarGridWidget extends StatelessWidget {
               ),
             ],
           ),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (holiday.title != null && holiday.title!.isNotEmpty) ...[
-                Text(
-                  holiday.title!,
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: Theme.of(context).colorScheme.onSurface,
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (holiday.title != null && holiday.title!.isNotEmpty) ...[
+                  Text(
+                    holiday.title!,
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                      color: Theme.of(context).colorScheme.onSurface,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 8),
-              ],
-              if (holiday.description != null &&
-                  holiday.description!.isNotEmpty) ...[
-                Text(
-                  holiday.description!,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: Theme.of(context)
-                        .colorScheme
-                        .onSurface
-                        .withValues(alpha: 0.7),
-                  ),
-                ),
-                const SizedBox(height: 8),
-              ],
-              if (holiday.dmyFormat != null) ...[
-                Row(
-                  children: [
-                    Icon(
-                      Icons.calendar_today,
-                      size: 16,
+                  const SizedBox(height: 8),
+                ],
+                if (holiday.description != null &&
+                    holiday.description!.isNotEmpty) ...[
+                  Text(
+                    holiday.description!,
+                    style: TextStyle(
+                      fontSize: 14,
                       color: Theme.of(context)
                           .colorScheme
                           .onSurface
-                          .withValues(alpha: 0.6),
+                          .withValues(alpha: 0.7),
                     ),
-                    const SizedBox(width: 6),
-                    Text(
-                      holiday.dmyFormat!,
-                      style: TextStyle(
-                        fontSize: 13,
+                  ),
+                  const SizedBox(height: 8),
+                ],
+                if (holiday.dmyFormat != null) ...[
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.calendar_today,
+                        size: 16,
                         color: Theme.of(context)
                             .colorScheme
                             .onSurface
                             .withValues(alpha: 0.6),
                       ),
-                    ),
-                  ],
-                ),
+                      const SizedBox(width: 6),
+                      Text(
+                        holiday.dmyFormat!,
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: Theme.of(context)
+                              .colorScheme
+                              .onSurface
+                              .withValues(alpha: 0.6),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
           actions: [
             TextButton(

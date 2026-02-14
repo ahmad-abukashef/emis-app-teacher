@@ -262,7 +262,7 @@ class _ProfileContainerState extends State<ProfileContainer> {
                             overflow: TextOverflow.ellipsis,
                             textKey:
                                 "${context.read<AuthCubit>().getUserDetails().school?.name ?? "-"} (${context.read<AuthCubit>().getUserDetails().school?.code ?? "-"})",
-                            style: const TextStyle(height: 1.1),
+                            style: const TextStyle(height: 1.5),
                           )
                         ],
                       )),

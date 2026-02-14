@@ -1,4 +1,4 @@
-import 'package:eschool_saas_staff/cubits/settingCubit.dart';
+import 'package:eschool_saas_staff/cubits/settingCubit.dart';  
 import 'package:eschool_saas_staff/ui/widgets/customAppbar.dart';
 import 'package:eschool_saas_staff/ui/widgets/customCircularProgressIndicator.dart';
 import 'package:eschool_saas_staff/ui/widgets/noDataContainer.dart';

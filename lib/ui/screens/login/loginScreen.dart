@@ -33,14 +33,15 @@ class _LoginScreenState extends State<LoginScreen> {
   late bool _hidePassword = true;
   var canPop = false;
 
-  late final _schoolCodeController =
-      TextEditingController(text: defaultSchoolCode);
+  late final _schoolCodeController = TextEditingController(
+      text: showDefaultCredentials ? defaultSchoolCode : '');
 
   late final TextEditingController _emailTextEditingController =
-      TextEditingController(text: defaultEmail);
+      TextEditingController(text: showDefaultCredentials ? defaultEmail : '');
 
   late final TextEditingController _passwordTextEditingController =
-      TextEditingController(text: defaultPassword);
+      TextEditingController(
+          text: showDefaultCredentials ? defaultPassword : '');
 
   @override
   void dispose() {

@@ -46,6 +46,7 @@ import 'package:eschool_saas_staff/ui/screens/paidFeesScreen.dart';
 import 'package:eschool_saas_staff/ui/screens/privacyPolicyScreen.dart';
 import 'package:eschool_saas_staff/ui/screens/searchTeachersScreen.dart';
 import 'package:eschool_saas_staff/ui/screens/searchUsersScreen.dart';
+import 'package:eschool_saas_staff/ui/screens/selectUsersByRoleScreen.dart';
 import 'package:eschool_saas_staff/ui/screens/sessionYearsScreen.dart';
 import 'package:eschool_saas_staff/ui/screens/splashScreen.dart';
 import 'package:eschool_saas_staff/ui/screens/staffDetailsScreen.dart';
@@ -81,7 +82,6 @@ class Routes {
   static String splashScreen = "/splash";
   static String onbordingScreen = "/onbording";
 
-
   static String homeScreen = "/";
   static String loginScreen = "/login";
   static String teachersScreen = "/teachers";
@@ -108,6 +108,7 @@ class Routes {
   static String editProfileScreen = "/editProfile";
   static String changePasswordScreen = "/changePassword";
   static String searchTeachersScreen = "/searchTeachers";
+  static String selectUsersByRoleScreen = "/selectUsersByRole";
   static String notificationsScreen = "/notifications";
   static String classesScreen = "/classes";
   static String classTimetableScreen = "/classTimetable";
@@ -256,6 +257,9 @@ class Routes {
     GetPage(
         name: searchTeachersScreen,
         page: () => SearchTeachersScreen.getRouteInstance()),
+    GetPage(
+        name: selectUsersByRoleScreen,
+        page: () => SelectUsersByRoleScreen.getRouteInstance()),
     GetPage(
         name: notificationsScreen,
         page: () => NotificationsScreen.getRouteInstance()),

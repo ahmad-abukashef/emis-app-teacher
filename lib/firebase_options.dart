@@ -65,5 +65,4 @@ class DefaultFirebaseOptions {
     storageBucket: 'emis-b988e.firebasestorage.app',
     iosBundleId: 'com.staff.emis.ps',
   );
-
 }

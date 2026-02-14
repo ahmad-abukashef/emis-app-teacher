@@ -600,6 +600,7 @@ class _TeacherAddEditTopicScreenState extends State<TeacherAddEditTopicScreen> {
                             customTitleKey: addStudyMaterialKey,
                             onTap: () {
                               FocusScope.of(context).unfocus();
+
                               Utils.showBottomSheet(
                                 child: AddStudyMaterialBottomsheet(
                                   editFileDetails: false,

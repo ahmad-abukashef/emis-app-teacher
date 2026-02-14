@@ -450,7 +450,7 @@ class _StudentDiaryScreenState extends State<StudentDiaryScreen> {
                                         Get.back();
                                       },
                                       selectedValue: _selectedSubject,
-                                      titleKey: "subjects",
+                                      titleKey: "Subjects",
                                       values: subjects,
                                       showFilterByLabel: false,
                                     ),
@@ -472,7 +472,7 @@ class _StudentDiaryScreenState extends State<StudentDiaryScreen> {
                                           Get.back();
                                         },
                                         selectedValue: _selectedCategory,
-                                        titleKey: "categories",
+                                        titleKey: "Categories",
                                         values: categories,
                                         showFilterByLabel: false,
                                       ),

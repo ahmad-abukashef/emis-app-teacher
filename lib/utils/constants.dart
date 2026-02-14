@@ -28,12 +28,14 @@ int nextSearchRequestQueryTimeInMilliSeconds = 700;
 int searchRequestPerodicMilliSeconds = 100;
 double topPaddingOfErrorAndLoadingContainer = 150;
 
-// String defaultSchoolCode = "SCH202412";
-// String defaultEmail = "teacher@gmail.com";
-// String defaultPassword = "0111111111";
+const bool showDefaultCredentials = true;
+
+
 String defaultSchoolCode = "SCH20269";
 String defaultEmail = "a_wageeh@hotmail.com";
 String defaultPassword = "444444444";
+
+
 
 List<String> months = [
   januaryKey,

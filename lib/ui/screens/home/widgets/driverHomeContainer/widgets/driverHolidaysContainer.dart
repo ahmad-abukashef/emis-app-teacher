@@ -120,12 +120,13 @@ class DriverHolidaysContainer extends StatelessWidget {
       return Holiday(
         id: driverHoliday.id,
         date: driverHoliday.date,
-        title: driverHoliday.name,
+        title: driverHoliday.title,
         description: driverHoliday.description,
-        schoolId: null,
-        createdAt: null,
-        updatedAt: null,
-        defaultDateFormat: null,
+        schoolId: driverHoliday.schoolId,
+        createdAt: driverHoliday.createdAt,
+        updatedAt: driverHoliday.updatedAt,
+        defaultDateFormat: driverHoliday.defaultDateFormat,
+        dmyFormat: driverHoliday.dmyFormat,
       );
     }).toList();
   }

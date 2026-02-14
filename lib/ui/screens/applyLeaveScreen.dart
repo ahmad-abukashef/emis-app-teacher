@@ -244,17 +244,13 @@ class _ApplyLeaveScreenState extends State<ApplyLeaveScreen> {
                   return;
                 }
 
-                // Filter out holiday/weekend days before submitting
-                Map<DateTime, String> workingDaysOnly = Map.fromEntries(
-                    _leaveDays.entries
-                        .where((entry) => entry.value != 'holiday'));
-
+                // Pass all selected dates to the API, including holidays
                 context.read<ApplyLeaveCubit>().applyLeave(
                     attachmentPaths: _uploadedFiles
                         .map((file) => (file.path ?? ""))
                         .toList(),
                     reason: _textEditingController.text.trim(),
-                    leaveDays: workingDaysOnly);
+                    leaveDays: _leaveDays);
               },
             ),
           ),

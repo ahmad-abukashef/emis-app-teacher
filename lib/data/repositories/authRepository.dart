@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 import 'package:eschool_saas_staff/data/models/userDetails.dart';
 import 'package:eschool_saas_staff/utils/api.dart';
@@ -14,6 +16,8 @@ class AuthRepository {
     setUserDetails(UserDetails());
     setAuthToken("");
     schoolCode = "";
+    // Clear FCM token from local storage on logout
+    setFcmToken("");
   }
 
   static String getAuthToken() {
@@ -22,6 +26,16 @@ class AuthRepository {
 
   Future<void> setAuthToken(String value) async {
     return Hive.box(authBoxKey).put(authTokenKey, value);
+  }
+
+  /// Get FCM token from local storage
+  static String getFcmTokenFromStorage() {
+    return Hive.box(authBoxKey).get(fcmTokenKey) ?? "";
+  }
+
+  /// Save FCM token to local storage
+  Future<void> setFcmToken(String value) async {
+    return Hive.box(authBoxKey).put(fcmTokenKey, value);
   }
 
   String get schoolCode => Hive.box(authBoxKey).get('schoolCode') ?? "";
@@ -64,6 +78,7 @@ class AuthRepository {
         "password": password,
         "school_code": schoolCode,
         "fcm_id": await getFcmToken(),
+        "device_type": Platform.isIOS ? "ios" : "android",
       }, url: Api.login, useAuthToken: false);
 
       return (
@@ -79,8 +94,13 @@ class AuthRepository {
 
   Future<void> logout() async {
     try {
+      // Get FCM token from storage to send to server for clearing
+      String fcmToken = getFcmTokenFromStorage();
+
       await Api.post(
-        body: {},
+        body: {
+          "fcm_id": fcmToken,
+        },
         url: Api.logout,
         useAuthToken: true,
       );

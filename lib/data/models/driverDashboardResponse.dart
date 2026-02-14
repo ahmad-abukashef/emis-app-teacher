@@ -63,7 +63,7 @@ class DriverDashboardData {
               ?.map((item) => MyLeave.fromJson(item))
               .toList() ??
           [],
-      holidays: (json['holidays'] as List?)
+      holidays: (json['allholidays'] as List?)
               ?.map((item) => Holiday.fromJson(item))
               .toList() ??
           [],
@@ -319,22 +319,37 @@ class MyLeave {
 class Holiday {
   final int id;
   final String date;
-  final String name;
-  final String description;
+  final String title;
+  final String? description;
+  final int? schoolId;
+  final String? createdAt;
+  final String? updatedAt;
+  final String? defaultDateFormat;
+  final String? dmyFormat;
 
   Holiday({
     required this.id,
     required this.date,
-    required this.name,
-    required this.description,
+    required this.title,
+    this.description,
+    this.schoolId,
+    this.createdAt,
+    this.updatedAt,
+    this.defaultDateFormat,
+    this.dmyFormat,
   });
 
   factory Holiday.fromJson(Map<String, dynamic> json) {
     return Holiday(
       id: json['id'] ?? 0,
       date: json['date'] ?? '',
-      name: json['name'] ?? '',
-      description: json['description'] ?? '',
+      title: json['title'] ?? '',
+      description: json['description'],
+      schoolId: json['school_id'],
+      createdAt: json['created_at'],
+      updatedAt: json['updated_at'],
+      defaultDateFormat: json['default_date_format'],
+      dmyFormat: json['dmyFormat'],
     );
   }
 }

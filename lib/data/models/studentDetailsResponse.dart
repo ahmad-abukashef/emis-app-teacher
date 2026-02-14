@@ -125,11 +125,11 @@ class StudentDetailsResponse {
     Set<String> subjectNames = {};
 
     for (var coreSubject in subjects.coreSubjects) {
-      subjectNames.add(coreSubject.subject.name ?? '');
+      subjectNames.add(coreSubject.subject.nameWithType ?? '');
     }
 
     for (var electiveSubject in subjects.electiveSubjects) {
-      subjectNames.add(electiveSubject.classSubject.subject.name ?? '');
+      subjectNames.add(electiveSubject.classSubject.subject.nameWithType ?? '');
     }
 
     return subjectNames.where((name) => name.isNotEmpty).toList();

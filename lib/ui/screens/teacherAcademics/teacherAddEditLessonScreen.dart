@@ -486,10 +486,12 @@ class _TeacherAddEditLessonScreenState
                         customTitleKey: addStudyMaterialKey,
                         onTap: () {
                           FocusScope.of(context).unfocus();
+                  
                           Utils.showBottomSheet(
                             child: AddStudyMaterialBottomsheet(
                               editFileDetails: false,
                               onTapSubmit: _addStudyMaterial,
+                            
                             ),
                             context: context,
                           );

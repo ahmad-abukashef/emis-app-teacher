@@ -1,4 +1,4 @@
-// ignore_for_file: use_build_context_synchronously
+// ignore_for_file: use_build_context_synchroapinously
 import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
@@ -219,10 +219,11 @@ class Utils {
     return intl.DateFormat("dd-MM-yyyy, kk:mm").format(dateTime);
   }
 
-  static Future<dynamic> showBottomSheet(
-      {required Widget child,
-      required BuildContext context,
-      bool? enableDrag}) async {
+  static Future<dynamic> showBottomSheet({
+    required Widget child,
+    required BuildContext context,
+    bool? enableDrag,
+  }) async {
     final result = Get.bottomSheet(
       child,
       enableDrag: enableDrag ?? true,
@@ -230,9 +231,11 @@ class Utils {
       isDismissible: true,
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(bottomsheetBorderRadius),
-              topRight: Radius.circular(bottomsheetBorderRadius))),
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(bottomsheetBorderRadius),
+          topRight: Radius.circular(bottomsheetBorderRadius),
+        ),
+      ),
     );
     return result;
   }
@@ -268,6 +271,32 @@ class Utils {
         ),
       ),
     );
+  }
+
+  /// Shows a snackbar that renders above modal bottom sheets.
+  /// Use this when calling from within a bottom sheet context.
+  /// Uses Flutter's root Overlay to ensure visibility above all other widgets.
+  static void showOverlaySnackbar({
+    required String message,
+    required BuildContext context,
+    Duration? snackDuration,
+  }) {
+    if (!context.mounted) return;
+
+    final overlay = Overlay.of(context, rootOverlay: true);
+    late OverlayEntry overlayEntry;
+
+    overlayEntry = OverlayEntry(
+      builder: (context) => _OverlaySnackbar(
+        message: message,
+        duration: snackDuration ?? snackBarDuration,
+        onDismiss: () {
+          overlayEntry.remove();
+        },
+      ),
+    );
+
+    overlay.insert(overlayEntry);
   }
 
   static intl.DateFormat hourMinutesDateFormat = intl.DateFormat.jm();
@@ -577,22 +606,40 @@ class Utils {
       bool allowMultiple = true,
       FileType type = FileType.any}) async {
     Future<FilePickerResult?> pickFiles() async {
+      // Determine allowed extensions based on file type
+      List<String> allowedExtensions;
+      switch (type) {
+        case FileType.image:
+          allowedExtensions = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp'];
+          break;
+        case FileType.video:
+          allowedExtensions = ['mp4', 'mov', 'avi', 'mkv', 'webm'];
+          break;
+        case FileType.any:
+        default:
+          allowedExtensions = [
+            'pdf',
+            'doc',
+            'docx',
+            'jpg',
+            'jpeg',
+            'png',
+            'gif',
+            'bmp',
+            'webp',
+            'mp4',
+            'mov',
+            'avi',
+            'mkv',
+            'webm',
+          ];
+          break;
+      }
+
       return await FilePicker.platform.pickFiles(
         allowMultiple: allowMultiple,
         type: FileType.custom,
-        allowedExtensions: [
-          'pdf',
-          'doc',
-          'docx',
-          'jpg',
-          'jpeg',
-          'png',
-          'mp4',
-          'mov',
-          'avi',
-          'mkv',
-          'webm',
-        ],
+        allowedExtensions: allowedExtensions,
       );
     }
 
@@ -821,5 +868,106 @@ extension DateTimeExtension on DateTime {
     } else {
       return intl.DateFormat('d MMMM yyyy').format(this);
     }
+  }
+}
+
+/// Custom overlay snackbar widget that displays above all other widgets
+/// including modal bottom sheets.
+class _OverlaySnackbar extends StatefulWidget {
+  final String message;
+  final Duration duration;
+  final VoidCallback onDismiss;
+
+  const _OverlaySnackbar({
+    required this.message,
+    required this.duration,
+    required this.onDismiss,
+  });
+
+  @override
+  State<_OverlaySnackbar> createState() => _OverlaySnackbarState();
+}
+
+class _OverlaySnackbarState extends State<_OverlaySnackbar>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _animationController;
+  late Animation<Offset> _slideAnimation;
+  late Animation<double> _fadeAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _animationController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 300),
+    );
+
+    _slideAnimation = Tween<Offset>(
+      begin: const Offset(0, -1),
+      end: Offset.zero,
+    ).animate(CurvedAnimation(
+      parent: _animationController,
+      curve: Curves.easeOut,
+    ));
+
+    _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(parent: _animationController, curve: Curves.easeOut),
+    );
+
+    _animationController.forward();
+
+    Future.delayed(widget.duration, () {
+      if (mounted) {
+        _animationController.reverse().then((_) {
+          widget.onDismiss();
+        });
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _animationController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Positioned(
+      top: MediaQuery.of(context).padding.top + 10,
+      left: 15,
+      right: 15,
+      child: SlideTransition(
+        position: _slideAnimation,
+        child: FadeTransition(
+          opacity: _fadeAnimation,
+          child: Material(
+            color: Colors.transparent,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.surface,
+                borderRadius: BorderRadius.circular(8),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.2),
+                    blurRadius: 8,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
+              ),
+              child: CustomTextContainer(
+                textKey: widget.message,
+                style: TextStyle(
+                  fontWeight: FontWeight.w500,
+                  fontSize: 15.5,
+                  color: Theme.of(context).colorScheme.secondary,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }

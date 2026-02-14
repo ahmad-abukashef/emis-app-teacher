@@ -43,6 +43,11 @@ class AuthCubit extends Cubit<AuthState> {
     authRepository.setUserDetails(userDetails);
     authRepository.setIsLogIn(true);
 
+    // Store FCM token from login response
+    if (userDetails.fcmId != null && userDetails.fcmId!.isNotEmpty) {
+      authRepository.setFcmToken(userDetails.fcmId!);
+    }
+
     //emit new state
     emit(
       Authenticated(userDetails: userDetails),
